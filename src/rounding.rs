@@ -25,7 +25,7 @@ pub fn decompose(a0: &mut i32, a: i32) -> i32 {
     a1 &= 15;
   } else if GAMMA2 == (Q - 1) / 88 {
     a1 = (a1 * 11275 + (1 << 23)) >> 24;
-        // Value barrier: without it LLVM can turn this mask into a branch on a1.
+    // Value barrier: without it LLVM can turn this mask into a branch on a1.
     a1 ^= core::hint::black_box((43 - a1) >> 31) & a1;
   }
   *a0 = a - a1 * 2 * GAMMA2_I32;
